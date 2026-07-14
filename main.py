@@ -41,3 +41,24 @@ result = analyze_health(rows)
 
 print("====== AI Health Report ======\n")
 print(result)
+from Database.database import clear_ai_summary
+from Database.database import insert_ai_summary
+
+lines = result.split("\n")
+
+health = lines[0].replace("Health State:", "").strip()
+
+confidence = lines[1].replace("Confidence:", "").strip()
+
+reason = lines[2].replace("Reason:", "").strip()
+
+recommendation = lines[3].replace("Recommendation:", "").strip()
+
+clear_ai_summary()
+
+insert_ai_summary(
+    health,
+    confidence,
+    reason,
+    recommendation
+)

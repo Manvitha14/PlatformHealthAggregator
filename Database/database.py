@@ -14,20 +14,29 @@ def connect_db():
     return conn
 
 
-def insert_health_signal(source, metric, value, timestamp):
+# -----------------------------
+# Insert Health Signals
+# -----------------------------
+def insert_health_signal(source, metric, value, status, timestamp):
+
     conn = connect_db()
     cursor = conn.cursor()
 
     cursor.execute("""
         INSERT INTO HealthSignals
-        (Source, MetricName, MetricValue, TimeCollected)
-        VALUES (?, ?, ?, ?)
-    """, source, metric, value, timestamp)
+        (Source, MetricName, MetricValue, Status, TimeCollected)
+        VALUES (?, ?, ?, ?, ?)
+    """, (source, metric, value, status, timestamp))
 
     conn.commit()
     conn.close()
 
+
+# -----------------------------
+# Clear Health Signals
+# -----------------------------
 def clear_health_signals():
+
     conn = connect_db()
     cursor = conn.cursor()
 
@@ -37,11 +46,79 @@ def clear_health_signals():
     conn.close()
 
 
+# -----------------------------
+# Read Health Signals
+# -----------------------------
 def get_latest_metrics():
+
     conn = connect_db()
     cursor = conn.cursor()
 
     cursor.execute("SELECT * FROM HealthSignals")
+
+    rows = cursor.fetchall()
+
+    conn.close()
+
+    return rows
+
+
+# -----------------------------
+# Clear AI Summary
+# -----------------------------
+def clear_ai_summary():
+
+    conn = connect_db()
+    cursor = conn.cursor()
+
+    cursor.execute("DELETE FROM AIHealthSummary")
+
+    conn.commit()
+    conn.close()
+
+
+# -----------------------------
+# Insert AI Summary
+# -----------------------------
+def insert_ai_summary(health, confidence, reason, recommendation):
+
+    conn = connect_db()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        INSERT INTO AIHealthSummary
+        (
+            HealthState,
+            Confidence,
+            Reason,
+            Recommendation,
+            GeneratedTime
+        )
+        VALUES (?, ?, ?, ?, GETDATE())
+    """, (
+        health,
+        confidence,
+        reason,
+        recommendation
+    ))
+
+    conn.commit()
+    conn.close()
+
+
+# -----------------------------
+# Read AI Summary
+# -----------------------------
+def get_ai_summary():
+
+    conn = connect_db()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        SELECT *
+        FROM AIHealthSummary
+        ORDER BY GeneratedTime DESC
+    """)
 
     rows = cursor.fetchall()
 
