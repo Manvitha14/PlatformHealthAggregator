@@ -1,0 +1,7 @@
+{
+  "source":"Application Insights",
+  "failedRequests":2,
+  "exceptions":1,
+  "responseTime":210,
+  "timestamp":"2026-07-13T10:00:00"
+}

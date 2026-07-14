@@ -1,0 +1,8 @@
+{
+  "source":"Azure Monitor",
+  "cpu":72,
+  "memory":58,
+  "availability":99.8,
+  "disk":45,
+  "timestamp":"2026-07-13T10:00:00"
+}
