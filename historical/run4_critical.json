@@ -1,0 +1,14 @@
+{
+    "run": "Run 4",
+    "health_state": "Critical",
+    "timestamp": "2026-09-01T16:00:00",
+    "metrics": {
+        "cpu": 85,
+        "memory": 68,
+        "availability": 94.5,
+        "disk": 72,
+        "failedRequests": 8,
+        "exceptions": 5,
+        "responseTime": 320
+    }
+}

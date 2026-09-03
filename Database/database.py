@@ -26,7 +26,13 @@ def insert_health_signal(source, metric, value, status, timestamp):
         INSERT INTO HealthSignals
         (Source, MetricName, MetricValue, Status, TimeCollected)
         VALUES (?, ?, ?, ?, ?)
-    """, (source, metric, value, status, timestamp))
+    """, (
+        source,
+        metric,
+        value,
+        status,
+        timestamp
+    ))
 
     conn.commit()
     conn.close()
@@ -47,20 +53,60 @@ def clear_health_signals():
 
 
 # -----------------------------
-# Read Health Signals
+# Read Latest Health Signals
 # -----------------------------
 def get_latest_metrics():
 
     conn = connect_db()
     cursor = conn.cursor()
 
-    cursor.execute("SELECT * FROM HealthSignals")
+    cursor.execute("""
+        SELECT TOP 10 *
+        FROM HealthSignals
+        ORDER BY Id DESC
+    """)
 
     rows = cursor.fetchall()
 
     conn.close()
 
     return rows
+
+
+# -----------------------------
+# Insert Alert
+# -----------------------------
+def insert_alert(severity, alert_type, message):
+
+    conn = connect_db()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        INSERT INTO Alerts
+        (Severity, AlertType, Message)
+        VALUES (?, ?, ?)
+    """, (
+        severity,
+        alert_type,
+        message
+    ))
+
+    conn.commit()
+    conn.close()
+
+
+# -----------------------------
+# Clear Alerts
+# -----------------------------
+def clear_alerts():
+
+    conn = connect_db()
+    cursor = conn.cursor()
+
+    cursor.execute("DELETE FROM Alerts")
+
+    conn.commit()
+    conn.close()
 
 
 # -----------------------------

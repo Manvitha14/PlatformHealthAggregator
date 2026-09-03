@@ -1,0 +1,14 @@
+{
+    "run": "Run 5",
+    "health_state": "Recovery",
+    "timestamp": "2026-09-01T18:00:00",
+    "metrics": {
+        "cpu": 68,
+        "memory": 55,
+        "availability": 99.2,
+        "disk": 55,
+        "failedRequests": 2,
+        "exceptions": 1,
+        "responseTime": 180
+    }
+}

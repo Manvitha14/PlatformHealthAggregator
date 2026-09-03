@@ -1,0 +1,14 @@
+{
+    "run": "Run 2",
+    "health_state": "Warning",
+    "timestamp": "2026-09-01T12:00:00",
+    "metrics": {
+        "cpu": 65,
+        "memory": 54,
+        "availability": 99.5,
+        "disk": 50,
+        "failedRequests": 2,
+        "exceptions": 1,
+        "responseTime": 170
+    }
+}

@@ -1,0 +1,14 @@
+{
+    "run": "Run 3",
+    "health_state": "Degradation",
+    "timestamp": "2026-09-01T14:00:00",
+    "metrics": {
+        "cpu": 72,
+        "memory": 58,
+        "availability": 98.7,
+        "disk": 58,
+        "failedRequests": 4,
+        "exceptions": 2,
+        "responseTime": 210
+    }
+}
